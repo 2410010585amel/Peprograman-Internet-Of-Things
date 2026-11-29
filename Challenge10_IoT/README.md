@@ -6,10 +6,10 @@ cat << 'EOF' > ~/Documents/Peprograman-Internet-Of-Things/Challenge10_IoT/README
 - **Kelas:** 5C Reguler Banjarmasin
 - **Mata Kuliah:** Pemrograman Internet of Things (SIF1502)
 - **Level yang Dikerjakan:** Level 1 (Dasar), Level 2 (Menengah), & Level 3 (Lanjutan / Bonus)
-- **Link Proyek Wokwi Level 1:** [Buka Simulasi Wokwi Level 1](LINK_WOKWI_LEVEL_1)
-- **Link Proyek Wokwi Level 2:** [Buka Simulasi Wokwi Level 2](LINK_WOKWI_LEVEL_2)
+- **Link Proyek Wokwi Level 1:** [Buka Simulasi Wokwi Level 1][(LINK_WOKWI_LEVEL_1)](https://wokwi.com/projects/482002615888320513)
+- **Link Proyek Wokwi Level 2:** [Buka Simulasi Wokwi Level 2][(LINK_WOKWI_LEVEL_2)](https://wokwi.com/projects/482004023046090753)
 - **Link Proyek Wokwi Level 3:** [[Buka Simulasi Wokwi Level 3](LINK_WOKWI_LEVEL_3)](https://wokwi.com/projects/482004103962612737)
-- **Link Video Demo (Google Drive):** [Tonton Video Demo Level 1–3](LINK_VIDEO_GOOGLE_DRIVE)
+- **Link Video Demo (Google Drive):** [Tonton Video Demo Level 1–3][(LINK_VIDEO_GOOGLE_DRIVE)](https://drive.google.com/file/d/1F71wv8BiCjrQyAf7LoO1p2O91lQLLvNk/view?usp=share_link)
 
 ---
 
