@@ -1,0 +1,380 @@
+[
+    {
+        "id": "4ae6e9a3a73b989b",
+        "type": "tab",
+        "label": "Challenge 10 - Level 3",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "0935cd513bb8e9f3",
+        "type": "mqtt in",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Suhu DHT22",
+        "topic": "iot/2410010585/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl3_new",
+        "inputs": 0,
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "1a2703397f7c6374"
+            ]
+        ]
+    },
+    {
+        "id": "1a2703397f7c6374",
+        "type": "function",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Cek Suhu > 35°C",
+        "func": "let suhu = parseFloat(msg.payload);\nlet msgGauge = { payload: suhu };\nlet msgAlarm = {};\n\nif (suhu > 35) {\n    msgAlarm.payload = \"BAHAYA! Suhu Tinggi: \" + suhu + \" °C (> 35°C)\";\n    msgAlarm.color = \"red\";\n} else {\n    msgAlarm.payload = \"Normal (\" + suhu + \" °C)\";\n    msgAlarm.color = \"green\";\n}\nreturn [msgGauge, msgAlarm];",
+        "outputs": 2,
+        "x": 370,
+        "y": 80,
+        "wires": [
+            [
+                "a55ab25e0ced863b"
+            ],
+            [
+                "32744d973e05e43b"
+            ]
+        ]
+    },
+    {
+        "id": "a55ab25e0ced863b",
+        "type": "ui_gauge",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Gauge Suhu",
+        "group": "b15ad4f4919eec5e",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu DHT22 (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "x": 610,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "32744d973e05e43b",
+        "type": "ui_text",
+        "z": "4ae6e9a3a73b989b",
+        "group": "b15ad4f4919eec5e",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Notifikasi Suhu",
+        "label": "Status Suhu:",
+        "format": "<font color={{msg.color}}><b>{{msg.payload}}</b></font>",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "da72210365494618",
+        "type": "ui_switch",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Switch LED",
+        "label": "Kontrol LED (GPIO 2)",
+        "tooltip": "",
+        "group": "1cd9d268da193f56",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010585/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "954ddedc600238a6"
+            ]
+        ]
+    },
+    {
+        "id": "a4e5aaeaaf0ec6e8",
+        "type": "ui_slider",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Slider PWM",
+        "label": "Kecerahan LED PWM (0-255)",
+        "tooltip": "",
+        "group": "1cd9d268da193f56",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": true,
+        "outs": "end",
+        "topic": "iot/2410010585/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "x": 150,
+        "y": 230,
+        "wires": [
+            [
+                "954ddedc600238a6"
+            ]
+        ]
+    },
+    {
+        "id": "065e77dc42602242",
+        "type": "mqtt in",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Feedback LED",
+        "topic": "iot/2410010585/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl3_new",
+        "inputs": 0,
+        "x": 150,
+        "y": 280,
+        "wires": [
+            [
+                "0f6f0c57302826e1"
+            ]
+        ]
+    },
+    {
+        "id": "0f6f0c57302826e1",
+        "type": "ui_text",
+        "z": "4ae6e9a3a73b989b",
+        "group": "1cd9d268da193f56",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 400,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "e5a988732184fdf0",
+        "type": "ui_switch",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Switch Mode",
+        "label": "Mode Operasi (AUTO / MANUAL)",
+        "tooltip": "",
+        "group": "19ad8969c44aba34",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010585/mode",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "AUTO",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "MANUAL",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 350,
+        "wires": [
+            [
+                "954ddedc600238a6"
+            ]
+        ]
+    },
+    {
+        "id": "815145ebd86e8b85",
+        "type": "ui_switch",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Switch Buzzer",
+        "label": "Kontrol Buzzer (GPIO 4)",
+        "tooltip": "",
+        "group": "19ad8969c44aba34",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010585/aktuator/buzzer",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 160,
+        "y": 400,
+        "wires": [
+            [
+                "954ddedc600238a6"
+            ]
+        ]
+    },
+    {
+        "id": "5611d5d6aa94754e",
+        "type": "ui_slider",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Slider Servo",
+        "label": "Sudut Servo Ventilasi (0-180°)",
+        "tooltip": "",
+        "group": "19ad8969c44aba34",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "passthru": true,
+        "outs": "end",
+        "topic": "iot/2410010585/aktuator/servo",
+        "topicType": "str",
+        "min": 0,
+        "max": "180",
+        "step": 1,
+        "x": 150,
+        "y": 450,
+        "wires": [
+            [
+                "954ddedc600238a6"
+            ]
+        ]
+    },
+    {
+        "id": "954ddedc600238a6",
+        "type": "mqtt out",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Publish Perintah EMQX",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "broker_emqx_lvl3_new",
+        "x": 450,
+        "y": 330,
+        "wires": []
+    },
+    {
+        "id": "b08e3a1e127e4090",
+        "type": "mqtt in",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Status Sistem",
+        "topic": "iot/2410010585/status/sistem",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl3_new",
+        "inputs": 0,
+        "x": 150,
+        "y": 510,
+        "wires": [
+            [
+                "a80b596545abb393"
+            ]
+        ]
+    },
+    {
+        "id": "a80b596545abb393",
+        "type": "ui_text",
+        "z": "4ae6e9a3a73b989b",
+        "group": "19ad8969c44aba34",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Status Aktuator",
+        "label": "Status Aktuator:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 420,
+        "y": 510,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_lvl3_new",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "b15ad4f4919eec5e",
+        "type": "ui_group",
+        "z": "4ae6e9a3a73b989b",
+        "name": "1. Monitoring Suhu & Alarm",
+        "tab": "c3b87ee5b98333cb",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "1cd9d268da193f56",
+        "type": "ui_group",
+        "z": "4ae6e9a3a73b989b",
+        "name": "2. Kontrol LED & PWM",
+        "tab": "c3b87ee5b98333cb",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "19ad8969c44aba34",
+        "type": "ui_group",
+        "z": "4ae6e9a3a73b989b",
+        "name": "3. Mode, Buzzer & Servo",
+        "tab": "c3b87ee5b98333cb",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "c3b87ee5b98333cb",
+        "type": "ui_tab",
+        "z": "4ae6e9a3a73b989b",
+        "name": "Level 3 - 2410010585",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a92b8115f8ba77c9",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

@@ -1,0 +1,245 @@
+[
+    {
+        "id": "tab_ch10_lvl2",
+        "type": "tab",
+        "label": "Challenge 10 - Level 2",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mqtt_in_suhu_lvl2",
+        "type": "mqtt in",
+        "z": "tab_ch10_lvl2",
+        "name": "Suhu DHT22",
+        "topic": "iot/2410010585/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl2",
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "fn_alarm_lvl2"
+            ]
+        ]
+    },
+    {
+        "id": "fn_alarm_lvl2",
+        "type": "function",
+        "z": "tab_ch10_lvl2",
+        "name": "Cek Suhu > 35°C",
+        "func": "let suhu = parseFloat(msg.payload);\nlet msgGauge = { payload: suhu };\nlet msgAlarm = {};\n\nif (suhu > 35) {\n    msgAlarm.payload = \"BAHAYA! Suhu Tinggi: \" + suhu + \" °C (> 35°C)\";\n    msgAlarm.color = \"red\";\n} else {\n    msgAlarm.payload = \"Normal (\" + suhu + \" °C)\";\n    msgAlarm.color = \"green\";\n}\nreturn [msgGauge, msgAlarm];",
+        "outputs": 2,
+        "x": 370,
+        "y": 100,
+        "wires": [
+            [
+                "ui_gauge_lvl2"
+            ],
+            [
+                "ui_text_alarm_lvl2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_lvl2",
+        "type": "ui_gauge",
+        "z": "tab_ch10_lvl2",
+        "name": "Gauge Suhu",
+        "group": "grp_lvl2_mon",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu DHT22 (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "x": 610,
+        "y": 70,
+        "wires": []
+    },
+    {
+        "id": "ui_text_alarm_lvl2",
+        "type": "ui_text",
+        "z": "tab_ch10_lvl2",
+        "group": "grp_lvl2_mon",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Notifikasi Alarm",
+        "label": "Status Suhu:",
+        "format": "<font color={{msg.color}}><b>{{msg.payload}}</b></font>",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 130,
+        "wires": []
+    },
+    {
+        "id": "ui_switch_lvl2",
+        "type": "ui_switch",
+        "z": "tab_ch10_lvl2",
+        "name": "Switch LED",
+        "label": "Kontrol LED (GPIO 2)",
+        "tooltip": "",
+        "group": "grp_lvl2_ctrl",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010585/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 200,
+        "wires": [
+            [
+                "mqtt_out_lvl2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_slider_lvl2",
+        "type": "ui_slider",
+        "z": "tab_ch10_lvl2",
+        "name": "Slider PWM",
+        "label": "Kecerahan LED PWM (0-255)",
+        "tooltip": "",
+        "group": "grp_lvl2_ctrl",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": true,
+        "outs": "end",
+        "topic": "iot/2410010585/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "x": 150,
+        "y": 250,
+        "wires": [
+            [
+                "mqtt_out_lvl2"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_lvl2",
+        "type": "mqtt out",
+        "z": "tab_ch10_lvl2",
+        "name": "Publish Perintah",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "broker_emqx_lvl2",
+        "x": 400,
+        "y": 225,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_fb_lvl2",
+        "type": "mqtt in",
+        "z": "tab_ch10_lvl2",
+        "name": "Feedback LED",
+        "topic": "iot/2410010585/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl2",
+        "inputs": 0,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "ui_text_lvl2"
+            ]
+        ]
+    },
+    {
+        "id": "ui_text_lvl2",
+        "type": "ui_text",
+        "z": "tab_ch10_lvl2",
+        "group": "grp_lvl2_ctrl",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 380,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_lvl2",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "grp_lvl2_mon",
+        "type": "ui_group",
+        "z": "tab_ch10_lvl2",
+        "name": "Monitoring Suhu & Alarm",
+        "tab": "tab_ui_lvl2",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_lvl2_ctrl",
+        "type": "ui_group",
+        "z": "tab_ch10_lvl2",
+        "name": "Kontrol LED & PWM",
+        "tab": "tab_ui_lvl2",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "tab_ui_lvl2",
+        "type": "ui_tab",
+        "z": "tab_ch10_lvl2",
+        "name": "Level 2 - 2410010585",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "01c1f84d2a24dd73",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

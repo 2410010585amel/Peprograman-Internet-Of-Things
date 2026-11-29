@@ -1,0 +1,200 @@
+[
+    {
+        "id": "tab_ch10_lvl1",
+        "type": "tab",
+        "label": "Challenge 10 - Level 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mqtt_in_suhu_lvl1",
+        "type": "mqtt in",
+        "z": "tab_ch10_lvl1",
+        "name": "Suhu DHT22",
+        "topic": "iot/2410010585/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl1",
+        "inputs": 0,
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "fn_parse_lvl1"
+            ]
+        ]
+    },
+    {
+        "id": "fn_parse_lvl1",
+        "type": "function",
+        "z": "tab_ch10_lvl1",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "ui_gauge_lvl1"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_lvl1",
+        "type": "ui_gauge",
+        "z": "tab_ch10_lvl1",
+        "name": "Gauge Suhu",
+        "group": "grp_lvl1_mon",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu DHT22 (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "x": 570,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ui_switch_lvl1",
+        "type": "ui_switch",
+        "z": "tab_ch10_lvl1",
+        "name": "Switch LED",
+        "label": "Kontrol LED (GPIO 2)",
+        "tooltip": "",
+        "group": "grp_lvl1_ctrl",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410010585/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "mqtt_out_lvl1"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_lvl1",
+        "type": "mqtt out",
+        "z": "tab_ch10_lvl1",
+        "name": "Publish LED",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "broker_emqx_lvl1",
+        "x": 390,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_fb_lvl1",
+        "type": "mqtt in",
+        "z": "tab_ch10_lvl1",
+        "name": "Feedback LED",
+        "topic": "iot/2410010585/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_lvl1",
+        "inputs": 0,
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "ui_text_lvl1"
+            ]
+        ]
+    },
+    {
+        "id": "ui_text_lvl1",
+        "type": "ui_text",
+        "z": "tab_ch10_lvl1",
+        "group": "grp_lvl1_ctrl",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 390,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_lvl1",
+        "type": "mqtt-broker",
+        "name": "EMQX Public",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "grp_lvl1_mon",
+        "type": "ui_group",
+        "z": "tab_ch10_lvl1",
+        "name": "Monitoring Suhu",
+        "tab": "tab_ui_lvl1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_lvl1_ctrl",
+        "type": "ui_group",
+        "z": "tab_ch10_lvl1",
+        "name": "Kontrol Aktuator",
+        "tab": "tab_ui_lvl1",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "tab_ui_lvl1",
+        "type": "ui_tab",
+        "z": "tab_ch10_lvl1",
+        "name": "Level 1 - 2410010585",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e9b1bab5358c5d87",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
